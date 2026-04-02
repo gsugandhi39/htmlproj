@@ -1,34 +1,39 @@
 // SquareUp — Mobile Nav Toggle
-// Place this file as nav.js and add before </body>:
-// <script src="nav.js"></script>
 
 document.addEventListener('DOMContentLoaded', function () {
 
-  // 1. Inject the hamburger button into the navbar
+  console.log("NAV JS LOADED ✅");
+
   const navbar = document.querySelector('.navbar');
   const navLinks = document.querySelector('.nav-links');
 
-  if (!navbar || !navLinks) return;
+  if (!navbar || !navLinks) {
+    console.log("Navbar elements not found ❌");
+    return;
+  }
 
+  // Create hamburger button
   const hamburger = document.createElement('button');
   hamburger.classList.add('hamburger');
   hamburger.setAttribute('aria-label', 'Toggle navigation');
+
   hamburger.innerHTML = `
     <span></span>
     <span></span>
     <span></span>
   `;
 
-  // Insert hamburger before the nav-links
+  // Insert hamburger before nav-links
   navbar.insertBefore(hamburger, navLinks);
 
-  // 2. Toggle open/close on click
-  hamburger.addEventListener('click', function () {
+  // Toggle menu
+  hamburger.addEventListener('click', function (e) {
+    e.stopPropagation();
     hamburger.classList.toggle('open');
     navLinks.classList.toggle('open');
   });
 
-  // 3. Close the menu when a nav link is clicked (good UX for single-page sites)
+  // Close when clicking link
   navLinks.querySelectorAll('a').forEach(function (link) {
     link.addEventListener('click', function () {
       hamburger.classList.remove('open');
@@ -36,7 +41,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 
-  // 4. Close the menu when clicking outside of the navbar
+  // Close when clicking outside
   document.addEventListener('click', function (e) {
     if (!navbar.contains(e.target)) {
       hamburger.classList.remove('open');
